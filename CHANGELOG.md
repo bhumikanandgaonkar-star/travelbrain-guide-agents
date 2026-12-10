@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `05d4e45` `feat(history): add history_agent with grounded paraphrased stories and parallel graph wiring` — Added `src/agents/history_agent.py` running in parallel from `START`, preferring authoritative sources, paraphrasing stories, labeling `"documented"` vs `"legend / local tradition"`, and degrading gracefully when `TAVILY_API_KEY` is missing or search is empty.
+- `075e748` `feat(api,ui): expose history_stories in runner, /api/travel, and frontend UI` — Exposed `history_stories` in `run_travel_agent()`, `/api/travel`, and `frontend/static/js/app.js`.
+- `6da3e2d` `test(history): add pytest tests for grounding, conflicting sources, missing key, and labels` — Added `tests/test_history_agent.py` (`41` passed in `9.66s`, `78%` total coverage, `97%` on `history_agent.py`).
+- `472a071` `docs: document Hidden Gems in README.md, CHANGELOG.md, and docs/11_hidden_gems.md` — Documented Hidden Gems design, tests, and interview Q&A.
 - `65aa73c` `feat(hidden-gems): add hidden_gems_agent with Tavily grounding and parallel graph wiring` — Added `src/agents/hidden_gems_agent.py` running in parallel from `START`, grounded in Tavily MCP search results with `"from search"` labels and fallback when `TAVILY_API_KEY` is missing or search is empty.
 - `0090639` `feat(api,ui): expose hidden_gems in runner, /api/travel, and frontend UI` — Exposed `hidden_gems` in `run_travel_agent()`, `/api/travel`, and `frontend/static/js/app.js`.
 - `a11cd05` `test(hidden-gems): add pytest tests for grounding, missing key, empty search, and format` — Added `tests/test_hidden_gems.py` (`35` passed in `2.02s`, `75%` total coverage, `97%` on `hidden_gems_agent.py`).
