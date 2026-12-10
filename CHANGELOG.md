@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `68d3ed8` `feat(checkpointer): add BoundedMemorySaver fallback when DATABASE_URL is unset` — Subclassed LangGraph `MemorySaver` as `BoundedMemorySaver(max_threads=100)` with thread-safe `OrderedDict` LRU eviction, and removed the hard `DATABASE_URL` requirement from `get_travel_graph()` and `run_travel_agent()`.
+- `007558d` `feat(config): make DATABASE_URL optional for ready=true and expose storage_mode` — Made `GROQ_API_KEY` the sole required key for `ready=true` and added `"storage_mode"` (`"memory"` or `"postgres"`) to `/health` and `/api/config`.
+- `5fdbbbb` `test(checkpointer): add pytest tests for MemorySaver fallback, LRU cap, and storage_mode` — Added `tests/test_checkpointer.py` and `storage_mode` endpoint tests (`30` passed in `1.46s`, `74%` total coverage).
+- `63ffcaf` `docs(changelog): record my-features commits and verified metrics` — Recorded Feature 1–3 commits in `CHANGELOG.md`.
 - `59c6dca` `feat(graph): parallelize flight, hotel, and weather agents with error handling and llm_calls fixes` — Parallelized the 3 data-gathering agents from `START` with a barrier join before `itinerary_agent`, added `operator.add` reducer on `llm_calls`, and fixed `try/except` and `llm_calls` accounting in `flight_agent`, `hotel_agent`, and `weather_agent`.
 - `59e4f6a` `feat(budget): add budget_agent with estimated_cost state and max 2 retry loop` — Added `src/agents/budget_agent.py`, `estimated_cost`/`budget_limit`/`budget_retries`/`within_budget`/`budget_feedback` state fields, and a conditional retry loop back to `itinerary_agent` capped at 2 retries.
 - `62559df` `test: add pytest suite with mocked LLM and MCP tools plus coverage config` — Added `tests/` (`25` unit & integration tests with mocked `ChatGroq` and MCP tools, `100%` pass rate, `71%` coverage).

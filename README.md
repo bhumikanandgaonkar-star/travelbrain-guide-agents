@@ -232,7 +232,12 @@ any error output from the terminal.
 
 ## ✨ What I Added
 
-<!-- Intentionally left empty until original extensions are implemented and documented. -->
+On branch `my-features`, the following original extensions were built on top of upstream TravelBrain:
+
+- **Parallel Agent Fan-Out & Error-Handling Fixes (`src/graph/graph.py`, `src/graph/state.py`, `src/agents/`):** Runs `flight_agent`, `hotel_agent`, and `weather_agent` in parallel from `START` before joining at `itinerary_agent`, with an `operator.add` reducer on `llm_calls` and `try/except` + accurate `llm_calls` accounting across all three agents.
+- **Budget-Checking Agent (`src/agents/budget_agent.py`):** Estimates total itinerary cost, compares it against the user's stated budget, and loops back to `itinerary_agent` with a reduce-cost instruction (up to 2 retries).
+- **Bounded In-Memory Checkpointer Fallback (`src/clients/checkpointer.py`, `src/config/session.py`, `app.py`):** Makes `DATABASE_URL` optional for local demos (`GROQ_API_KEY` is the only key required for `ready=true`), falls back to an LRU-capped `BoundedMemorySaver` (`max_threads=100`), and exposes `"storage_mode"` (`"memory"` or `"postgres"`) on `/health` and `/api/config`.
+- **Mocked Pytest Suite (`tests/`):** 30 unit and integration tests covering FastAPI routes, Redis cache fallback, utilities, checkpointer fallback/cap, and all graph nodes using mocked `ChatGroq` and MCP tools (zero API keys required).
 
 ## 🎉 Acknowledgements <a name = "acknowledgement"></a>
 
