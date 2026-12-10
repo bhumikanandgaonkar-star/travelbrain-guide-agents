@@ -1,0 +1,12 @@
+[
+  {"id": 1, "destination": "Goa", "query": "Mumbai to Goa, 3 days, budget 30000 INR"},
+  {"id": 2, "destination": "Jaipur", "query": "Delhi to Jaipur, 3 days, budget 12000 INR"},
+  {"id": 3, "destination": "Kochi", "query": "Bangalore to Kochi, 4 days, budget 25000 INR"},
+  {"id": 4, "destination": "Manali", "query": "Delhi to Manali, 4 days, budget 45000 INR"},
+  {"id": 5, "destination": "Kerala", "query": "Mumbai to Kerala, 5 days, budget 100000 INR"},
+  {"id": 6, "destination": "Hampi", "query": "Hyderabad to Hampi, 3 days, budget 15000 INR"},
+  {"id": 7, "destination": "Rome", "query": "Delhi to Rome, 5 days, budget 120000 INR"},
+  {"id": 8, "destination": "Tokyo", "query": "Mumbai to Tokyo, 6 days, budget 180000 INR"},
+  {"id": 9, "destination": "Cairo", "query": "Delhi to Cairo, 5 days, budget 90000 INR"},
+  {"id": 10, "destination": "Reykjavik", "query": "Mumbai to Reykjavik, 5 days, budget 200000 INR"}
+]
