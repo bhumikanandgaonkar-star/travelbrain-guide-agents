@@ -14,6 +14,7 @@ agents can stay unaware of where a key came from.
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
+from typing import Literal
 
 from src.config import settings
 
@@ -90,6 +91,8 @@ def require(*names: str) -> None:
 # Status, for the settings UI
 # =========================
 
+REQUIRED_CREDENTIALS = ("GROQ_API_KEY",)
+
 CREDENTIAL_LABELS = {
     "GROQ_API_KEY": {
         "label": "Groq API key",
@@ -98,10 +101,16 @@ CREDENTIAL_LABELS = {
     },
     "DATABASE_URL": {
         "label": "PostgreSQL URL",
-        "hint": "Stores LangGraph conversation checkpoints.",
+        "hint": "Optional. Persists LangGraph checkpoints; uses in-memory storage when unset.",
         "placeholder": "postgresql://user:password@host:5432/dbname",
     },
 }
+
+
+def storage_mode() -> Literal["postgres", "memory"]:
+    """Return 'postgres' when DATABASE_URL is configured, otherwise 'memory'."""
+
+    return "postgres" if resolve_database_url() else "memory"
 
 
 def credential_status() -> dict:
@@ -128,16 +137,18 @@ def credential_status() -> dict:
     credentials = {
         name: {
             **CREDENTIAL_LABELS[name],
+            "required": name in REQUIRED_CREDENTIALS,
             "configured": source is not None,
             "source": source,
         }
         for name, source in sources.items()
     }
 
-    missing = [name for name, source in sources.items() if source is None]
+    missing = [name for name in REQUIRED_CREDENTIALS if sources[name] is None]
 
     return {
         "ready": not missing,
         "missing": missing,
+        "storage_mode": storage_mode(),
         "credentials": credentials,
     }

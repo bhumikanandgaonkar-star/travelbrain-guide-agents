@@ -262,6 +262,7 @@ async def health_check(request: Request):
         "message": "AI Travel Planner API is running",
         "ready": status["ready"],
         "missing": status["missing"],
+        "storage_mode": status["storage_mode"],
         "cache": cache.status(),
     }
 
