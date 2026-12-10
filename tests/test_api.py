@@ -10,6 +10,7 @@ def test_health_endpoint(client):
     assert resp.status_code == 200
     data = resp.json()
     assert data["status"] == "ok"
+    assert data["storage_mode"] in ("memory", "postgres")
     assert "ready" in data
     assert "cache" in data
 
@@ -19,9 +20,37 @@ def test_get_config_hides_secrets(client):
     assert resp.status_code == 200
     data = resp.json()
     assert "ready" in data
+    assert data["storage_mode"] in ("memory", "postgres")
     assert "credentials" in data
     assert "GROQ_API_KEY" in data["credentials"]
     assert "DATABASE_URL" in data["credentials"]
+
+
+def test_health_and_config_reflect_memory_vs_postgres_mode(client):
+    with patch("app.check_groq_api_key", return_value=(True, "OK")):
+        r_mem = client.post("/api/config", json={"groq_api_key": "gsk_only"})
+    assert r_mem.status_code == 200
+    assert r_mem.json()["ready"] is True
+    assert r_mem.json()["storage_mode"] == "memory"
+
+    h_mem = client.get("/health")
+    assert h_mem.status_code == 200
+    assert h_mem.json()["ready"] is True
+    assert h_mem.json()["storage_mode"] == "memory"
+
+    with patch("app.check_database_url", return_value=(True, "OK")):
+        r_pg = client.post(
+            "/api/config",
+            json={"database_url": "postgresql://user:pass@localhost:5432/db"},
+        )
+    assert r_pg.status_code == 200
+    assert r_pg.json()["storage_mode"] == "postgres"
+
+    h_pg = client.get("/health")
+    assert h_pg.status_code == 200
+    assert h_pg.json()["storage_mode"] == "postgres"
+
+    client.delete("/api/config")
 
 
 def test_post_config_valid_and_delete(client):
