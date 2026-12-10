@@ -50,12 +50,13 @@
      weights are an estimate of how long each stage takes - the label is
      indicative, not a live event feed. */
   var PHASES = [
-    { label: "Fetching flights data",    weight: 0.19 },
-    { label: "Searching hotels",         weight: 0.16 },
-    { label: "Checking the weather",     weight: 0.12 },
-    { label: "Finding hidden gems",      weight: 0.13 },
-    { label: "Building your itinerary",  weight: 0.20 },
-    { label: "Writing your final plan",  weight: 0.20 }
+    { label: "Fetching flights data",       weight: 0.17 },
+    { label: "Searching hotels",            weight: 0.14 },
+    { label: "Checking the weather",        weight: 0.11 },
+    { label: "Finding hidden gems",         weight: 0.12 },
+    { label: "Researching history & stories", weight: 0.12 },
+    { label: "Building your itinerary",     weight: 0.17 },
+    { label: "Writing your final plan",     weight: 0.17 }
   ];
 
   var ESTIMATED_MS = 55000;
@@ -494,6 +495,12 @@
       gemsSection.appendChild(el("h3", null, "Hidden Gems (from search)"));
       gemsSection.appendChild(mdBlock(result.hidden_gems, ""));
       body.appendChild(gemsSection);
+    }
+    if (result.history_stories) {
+      var historySection = el("section", "history-stories-section");
+      historySection.appendChild(el("h3", null, "History & Stories"));
+      historySection.appendChild(mdBlock(result.history_stories, ""));
+      body.appendChild(historySection);
     }
     card.appendChild(body);
 
