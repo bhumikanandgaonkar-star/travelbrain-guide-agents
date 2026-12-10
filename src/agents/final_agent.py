@@ -15,6 +15,7 @@ def final_agent(state: TravelState):
         hotel_results=state["hotel_results"],
         weather_results=state["weather_results"],
         hidden_gems=state.get("hidden_gems", ""),
+        history_stories=state.get("history_stories", ""),
         itinerary=state["itinerary"],
     )
 

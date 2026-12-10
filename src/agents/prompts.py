@@ -48,8 +48,11 @@ Weather Results:
 Hidden Gems:
 {hidden_gems}
 
+History & Stories:
+{history_stories}
+
 {budget_instruction}
-Make the itinerary practical, budget-aware, and easy to follow. Place 1 or 2 of the grounded hidden gems into the day-by-day plan where they fit naturally.
+Make the itinerary practical, budget-aware, and easy to follow. Place 1 or 2 of the grounded hidden gems into the day-by-day plan where they fit naturally, and suggest visiting historical places at a sensible time of day.
 """
 
 
@@ -86,6 +89,9 @@ Weather:
 Hidden Gems:
 {hidden_gems}
 
+History & Stories:
+{history_stories}
+
 Itinerary:
 {itinerary}
 
@@ -96,9 +102,10 @@ Format the final answer beautifully using these sections:
 3. Hotel Suggestions
 4. Weather Information
 5. Hidden Gems (from search)
-6. Day-by-Day Itinerary
-7. Estimated Budget
-8. Final Recommendations
+6. History & Stories
+7. Day-by-Day Itinerary
+8. Estimated Budget
+9. Final Recommendations
 
 
 Important:
@@ -134,6 +141,39 @@ For each hidden gem, include:
 - Rough area or locality
 - Best time to visit
 - Source URL (exact URL from the search results)
+"""
+
+HISTORY_SEARCH_QUERY = (
+    "history of famous landmarks heritage sites museums encyclopedia official {user_query}"
+)
+
+HISTORY_SYSTEM_PROMPT = (
+    "You are a careful historian. Prefer encyclopedias, official tourism/heritage "
+    "sites, and museums over blogs. Use only facts in the provided search results, "
+    "paraphrase fully in your own words, keep any direct quote under 15 words with "
+    "its source, note conflicting sources, and never invent dates, names, or events."
+)
+
+HISTORY_AGENT_PROMPT = """
+Identify 2 to 4 notable places or landmarks for this trip and summarize their history
+using ONLY the retrieved search results below. Prefer reliable sources (encyclopedias,
+official heritage/tourism boards, museums) over blogs.
+
+User Query:
+{user_query}
+
+Search Results:
+{search_results}
+
+For each place, include:
+- Place Name
+- Claim Type: "documented" (supported by a source) or "legend / local tradition" (folklore, disputed, or unverified)
+- Era / Date Range (approximate, only if in the sources)
+- Story: 3 to 4 sentences paraphrased in your own words (no copied sentences; any direct quote < 15 words with source). If sources conflict, state the conflict.
+- Did You Know: one interesting fact from the sources
+- Source URL(s): exact URL(s) from the search results
+
+If no good source is found for a place, write "History not available for this place" instead of guessing.
 """
 
 
