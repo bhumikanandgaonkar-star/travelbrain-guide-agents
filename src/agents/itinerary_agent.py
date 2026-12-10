@@ -9,11 +9,17 @@ from src.utils.async_utils import bump_llm_calls
 
 
 def itinerary_agent(state: TravelState):
+    feedback = state.get("budget_feedback", "")
+    budget_instruction = (
+        f"Budget Adjustment Required:\n{feedback}\n" if feedback else ""
+    )
+
     prompt = ITINERARY_AGENT_PROMPT.format(
         user_query=state["user_query"],
         flight_results=state["flight_results"],
         hotel_results=state["hotel_results"],
         weather_results=state["weather_results"],
+        budget_instruction=budget_instruction,
     )
 
     response = get_llm().invoke([

@@ -4,6 +4,7 @@ from functools import lru_cache
 
 from langgraph.graph import END, START, StateGraph
 
+from src.agents.budget_agent import budget_agent, route_after_budget
 from src.agents.final_agent import final_agent
 from src.agents.flight_agent import flight_agent
 from src.agents.hotel_agent import hotel_agent
@@ -23,13 +24,22 @@ def build_graph() -> StateGraph:
     graph.add_node("hotel_agent", hotel_agent)
     graph.add_node("weather_agent", weather_agent)
     graph.add_node("itinerary_agent", itinerary_agent)
+    graph.add_node("budget_agent", budget_agent)
     graph.add_node("final_agent", final_agent)
 
     graph.add_edge(START, "flight_agent")
     graph.add_edge(START, "hotel_agent")
     graph.add_edge(START, "weather_agent")
     graph.add_edge(["flight_agent", "hotel_agent", "weather_agent"], "itinerary_agent")
-    graph.add_edge("itinerary_agent", "final_agent")
+    graph.add_edge("itinerary_agent", "budget_agent")
+    graph.add_conditional_edges(
+        "budget_agent",
+        route_after_budget,
+        {
+            "itinerary_agent": "itinerary_agent",
+            "final_agent": "final_agent",
+        },
+    )
     graph.add_edge("final_agent", END)
 
     return graph

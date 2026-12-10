@@ -45,7 +45,21 @@ Hotel Results:
 Weather Results:
 {weather_results}
 
+{budget_instruction}
 Make the itinerary practical, budget-aware, and easy to follow.
+"""
+
+
+BUDGET_ESTIMATION_PROMPT = """
+Estimate the total trip cost as a single number in the same currency as the user's request.
+
+User Query:
+{user_query}
+
+Itinerary:
+{itinerary}
+
+Return ONLY the numeric total (e.g. 28500), with no currency symbol or extra text.
 """
 
 
