@@ -11,12 +11,15 @@ from src.utils.async_utils import bump_llm_calls, run_async
 def hotel_agent(state: TravelState):
     query = HOTEL_SEARCH_QUERY.format(user_query=state["user_query"])
 
-    hotel_results = run_async(tavily_mcp_search(query))
+    try:
+        hotel_results = run_async(tavily_mcp_search(query))
+    except Exception as e:
+        hotel_results = f"Hotel information unavailable: {str(e)}"
 
     return {
         "hotel_results": hotel_results,
         "messages": [
             AIMessage(content="Hotel information fetched.")
         ],
-        "llm_calls": bump_llm_calls(state),
+        "llm_calls": 0,
     }

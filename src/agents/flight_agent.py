@@ -17,6 +17,7 @@ def flight_agent(state: TravelState):
     print("\nINSIDE FLIGHT AGENT\n")
 
     query = state["user_query"]
+    llm_calls = 0
 
     try:
         airports = run_async(aviation_mcp_call("list_airports"))
@@ -35,6 +36,7 @@ def flight_agent(state: TravelState):
             SystemMessage(content=FLIGHT_SYSTEM_PROMPT),
             HumanMessage(content=prompt),
         ])
+        llm_calls = bump_llm_calls(state)
 
         flight_data = response.content
 
@@ -46,5 +48,5 @@ def flight_agent(state: TravelState):
         "messages": [
             AIMessage(content="Flight recommendations generated")
         ],
-        "llm_calls": bump_llm_calls(state),
+        "llm_calls": llm_calls,
     }

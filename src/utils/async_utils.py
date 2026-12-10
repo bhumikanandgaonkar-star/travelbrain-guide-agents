@@ -17,10 +17,10 @@ def run_async(coroutine: Awaitable[T]) -> T:
     return asyncio.run(coroutine)
 
 
-def bump_llm_calls(state: dict, count: int = 1) -> int:
-    """Return the incremented LLM call counter for a node's state update."""
+def bump_llm_calls(state: dict | None = None, count: int = 1) -> int:
+    """Return the LLM call delta for a node's state update (reduced with operator.add)."""
 
-    return state.get("llm_calls", 0) + count
+    return count
 
 
 def truncate(value: Any, limit: int) -> str:

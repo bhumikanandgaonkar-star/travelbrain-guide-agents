@@ -26,9 +26,9 @@ def build_graph() -> StateGraph:
     graph.add_node("final_agent", final_agent)
 
     graph.add_edge(START, "flight_agent")
-    graph.add_edge("flight_agent", "hotel_agent")
-    graph.add_edge("hotel_agent", "weather_agent")
-    graph.add_edge("weather_agent", "itinerary_agent")
+    graph.add_edge(START, "hotel_agent")
+    graph.add_edge(START, "weather_agent")
+    graph.add_edge(["flight_agent", "hotel_agent", "weather_agent"], "itinerary_agent")
     graph.add_edge("itinerary_agent", "final_agent")
     graph.add_edge("final_agent", END)
 
