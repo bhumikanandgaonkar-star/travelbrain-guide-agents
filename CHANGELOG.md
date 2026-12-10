@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `65aa73c` `feat(hidden-gems): add hidden_gems_agent with Tavily grounding and parallel graph wiring` — Added `src/agents/hidden_gems_agent.py` running in parallel from `START`, grounded in Tavily MCP search results with `"from search"` labels and fallback when `TAVILY_API_KEY` is missing or search is empty.
+- `0090639` `feat(api,ui): expose hidden_gems in runner, /api/travel, and frontend UI` — Exposed `hidden_gems` in `run_travel_agent()`, `/api/travel`, and `frontend/static/js/app.js`.
+- `a11cd05` `test(hidden-gems): add pytest tests for grounding, missing key, empty search, and format` — Added `tests/test_hidden_gems.py` (`35` passed in `2.02s`, `75%` total coverage, `97%` on `hidden_gems_agent.py`).
 - `68d3ed8` `feat(checkpointer): add BoundedMemorySaver fallback when DATABASE_URL is unset` — Subclassed LangGraph `MemorySaver` as `BoundedMemorySaver(max_threads=100)` with thread-safe `OrderedDict` LRU eviction, and removed the hard `DATABASE_URL` requirement from `get_travel_graph()` and `run_travel_agent()`.
 - `007558d` `feat(config): make DATABASE_URL optional for ready=true and expose storage_mode` — Made `GROQ_API_KEY` the sole required key for `ready=true` and added `"storage_mode"` (`"memory"` or `"postgres"`) to `/health` and `/api/config`.
 - `5fdbbbb` `test(checkpointer): add pytest tests for MemorySaver fallback, LRU cap, and storage_mode` — Added `tests/test_checkpointer.py` and `storage_mode` endpoint tests (`30` passed in `1.46s`, `74%` total coverage).
