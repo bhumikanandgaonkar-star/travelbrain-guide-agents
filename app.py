@@ -215,6 +215,7 @@ async def travel_planner(request: Request, request_data: TravelRequest):
                 "weather_results": result.get("weather_results", ""),
                 "hidden_gems": result.get("hidden_gems", ""),
                 "history_stories": result.get("history_stories", ""),
+                "local_guide": result.get("local_guide", ""),
                 "itinerary": result["itinerary"],
                 "llm_calls": result["llm_calls"],
             }
