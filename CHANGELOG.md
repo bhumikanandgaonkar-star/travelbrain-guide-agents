@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `b6d78aa` `feat(local-guide): add local_guide_agent with 2-search cap, weather packing fallback, and parallel wiring` — Added `src/agents/local_guide_agent.py` running in parallel from `START` (capped at 2 Tavily searches), returning 4 grounded parts and a deterministic weather-aware packing fallback when `TAVILY_API_KEY` is missing or search fails.
+- `9988496` `feat(api,ui): expose local_guide in runner, /api/travel, and frontend UI` — Exposed `local_guide` in `run_travel_agent()`, `/api/travel`, and `frontend/static/js/app.js`.
+- `e4cf326` `test(local-guide): add pytest tests for 4-part guide, packing fallback, and labels` — Added `tests/test_local_guide.py` (`47` passed in `16.28s`, `79%` total coverage, `98%` on `local_guide_agent.py`).
+- `522e605` `docs: document History & Stories in README.md, CHANGELOG.md, and docs/12_history_agent.md` — Documented History & Stories design, tests, and interview Q&A.
 - `05d4e45` `feat(history): add history_agent with grounded paraphrased stories and parallel graph wiring` — Added `src/agents/history_agent.py` running in parallel from `START`, preferring authoritative sources, paraphrasing stories, labeling `"documented"` vs `"legend / local tradition"`, and degrading gracefully when `TAVILY_API_KEY` is missing or search is empty.
 - `075e748` `feat(api,ui): expose history_stories in runner, /api/travel, and frontend UI` — Exposed `history_stories` in `run_travel_agent()`, `/api/travel`, and `frontend/static/js/app.js`.
 - `6da3e2d` `test(history): add pytest tests for grounding, conflicting sources, missing key, and labels` — Added `tests/test_history_agent.py` (`41` passed in `9.66s`, `78%` total coverage, `97%` on `history_agent.py`).
