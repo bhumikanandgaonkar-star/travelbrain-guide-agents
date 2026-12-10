@@ -16,6 +16,7 @@ class TravelState(TypedDict):
     weather_results: str
     hidden_gems: str
     history_stories: str
+    local_guide: str
     estimated_cost: float
     budget_limit: float | None
     budget_feedback: str
@@ -36,6 +37,7 @@ def initial_state(user_query: str) -> TravelState:
         "weather_results": "",
         "hidden_gems": "",
         "history_stories": "",
+        "local_guide": "",
         "itinerary": "",
         "llm_calls": 0,
         "estimated_cost": 0.0,

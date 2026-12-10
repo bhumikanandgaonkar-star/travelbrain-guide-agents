@@ -51,8 +51,11 @@ Hidden Gems:
 History & Stories:
 {history_stories}
 
+Local Guide:
+{local_guide}
+
 {budget_instruction}
-Make the itinerary practical, budget-aware, and easy to follow. Place 1 or 2 of the grounded hidden gems into the day-by-day plan where they fit naturally, and suggest visiting historical places at a sensible time of day.
+Make the itinerary practical, budget-aware, and easy to follow. Place 1 or 2 of the grounded hidden gems into the day-by-day plan where they fit naturally, suggest visiting historical places at a sensible time of day, avoid scheduling visits during any known festival closures, and mention etiquette near religious sites.
 """
 
 
@@ -92,6 +95,9 @@ Hidden Gems:
 History & Stories:
 {history_stories}
 
+Local Guide:
+{local_guide}
+
 Itinerary:
 {itinerary}
 
@@ -103,9 +109,10 @@ Format the final answer beautifully using these sections:
 4. Weather Information
 5. Hidden Gems (from search)
 6. History & Stories
-7. Day-by-Day Itinerary
-8. Estimated Budget
-9. Final Recommendations
+7. Local Guide
+8. Day-by-Day Itinerary
+9. Estimated Budget
+10. Final Recommendations
 
 
 Important:
@@ -174,6 +181,41 @@ For each place, include:
 - Source URL(s): exact URL(s) from the search results
 
 If no good source is found for a place, write "History not available for this place" instead of guessing.
+"""
+
+LOCAL_GUIDE_CULTURE_QUERY = (
+    "culture etiquette dress code tipping best time to visit official tourism {user_query}"
+)
+
+LOCAL_GUIDE_FESTIVALS_QUERY = (
+    "annual festivals events calendar official tourism heritage {user_query}"
+)
+
+LOCAL_GUIDE_SYSTEM_PROMPT = (
+    "You are a respectful, fact-grounded local travel guide. Prefer official tourism "
+    "boards, heritage sites, encyclopedias, and reputable travel guides. Never invent "
+    "customs, dates, or festivals. Avoid stereotypes about people. Paraphrase fully "
+    "(any quote under 15 words with its source) and note thin or conflicting sources."
+)
+
+LOCAL_GUIDE_AGENT_PROMPT = """
+Create a 4-part Local Guide using ONLY facts from the search results below (plus the
+weather/trip details for packing). Mark every point as "from search" or "general travel advice".
+
+User Query:
+{user_query}
+
+Weather Data:
+{weather_results}
+
+Search Results:
+{search_results}
+
+Include these four clearly labeled parts:
+a. Culture and Etiquette: 3 to 5 practical points (dress codes, greetings, tipping, photography rules, food customs, behavior at religious sites), each with a source URL and label.
+b. Best Time to Visit: best months/seasons, shoulder and off-season, and why, with a source URL. Compare with the user's travel dates and rate the fit as good, average, or poor.
+c. Festivals and Events: up to 4 well-known festivals with usual month/season, one-line description, and source URL. Never invent exact dates—if this year's dates are not in the source, write "dates vary each year, verify before booking".
+d. What to Carry: packing list tailored to the weather, trip length, season, culture rules, and activities, grouped into: Clothing, Documents, Health and Safety, Electronics, and Local Specifics.
 """
 
 

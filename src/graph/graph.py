@@ -11,6 +11,7 @@ from src.agents.hidden_gems_agent import hidden_gems_agent
 from src.agents.history_agent import history_agent
 from src.agents.hotel_agent import hotel_agent
 from src.agents.itinerary_agent import itinerary_agent
+from src.agents.local_guide_agent import local_guide_agent
 from src.agents.weather_agent import weather_agent
 from src.clients.checkpointer import get_checkpointer
 from src.config.session import resolve_database_url
@@ -27,6 +28,7 @@ def build_graph() -> StateGraph:
     graph.add_node("weather_agent", weather_agent)
     graph.add_node("hidden_gems_agent", hidden_gems_agent)
     graph.add_node("history_agent", history_agent)
+    graph.add_node("local_guide_agent", local_guide_agent)
     graph.add_node("itinerary_agent", itinerary_agent)
     graph.add_node("budget_agent", budget_agent)
     graph.add_node("final_agent", final_agent)
@@ -36,6 +38,7 @@ def build_graph() -> StateGraph:
     graph.add_edge(START, "weather_agent")
     graph.add_edge(START, "hidden_gems_agent")
     graph.add_edge(START, "history_agent")
+    graph.add_edge(START, "local_guide_agent")
     graph.add_edge(
         [
             "flight_agent",
@@ -43,6 +46,7 @@ def build_graph() -> StateGraph:
             "weather_agent",
             "hidden_gems_agent",
             "history_agent",
+            "local_guide_agent",
         ],
         "itinerary_agent",
     )
