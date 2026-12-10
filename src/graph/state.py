@@ -14,6 +14,7 @@ class TravelState(TypedDict):
     itinerary: str
     llm_calls: Annotated[int, operator.add]
     weather_results: str
+    hidden_gems: str
     estimated_cost: float
     budget_limit: float | None
     budget_feedback: str
@@ -32,6 +33,7 @@ def initial_state(user_query: str) -> TravelState:
         "flight_results": "",
         "hotel_results": "",
         "weather_results": "",
+        "hidden_gems": "",
         "itinerary": "",
         "llm_calls": 0,
         "estimated_cost": 0.0,

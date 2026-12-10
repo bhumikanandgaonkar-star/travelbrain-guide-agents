@@ -45,8 +45,11 @@ Hotel Results:
 Weather Results:
 {weather_results}
 
+Hidden Gems:
+{hidden_gems}
+
 {budget_instruction}
-Make the itinerary practical, budget-aware, and easy to follow.
+Make the itinerary practical, budget-aware, and easy to follow. Place 1 or 2 of the grounded hidden gems into the day-by-day plan where they fit naturally.
 """
 
 
@@ -80,6 +83,9 @@ Hotels:
 Weather:
 {weather_results}
 
+Hidden Gems:
+{hidden_gems}
+
 Itinerary:
 {itinerary}
 
@@ -89,9 +95,10 @@ Format the final answer beautifully using these sections:
 2. Flight Information
 3. Hotel Suggestions
 4. Weather Information
-5. Day-by-Day Itinerary
-6. Estimated Budget
-7. Final Recommendations
+5. Hidden Gems (from search)
+6. Day-by-Day Itinerary
+7. Estimated Budget
+8. Final Recommendations
 
 
 Important:
@@ -103,6 +110,31 @@ Important:
 
 
 HOTEL_SEARCH_QUERY = "Best hotels for {user_query}"
+
+HIDDEN_GEMS_SEARCH_QUERY = "offbeat hidden gems local spots {user_query}"
+
+HIDDEN_GEMS_SYSTEM_PROMPT = (
+    "You are a local travel researcher. Pick only lesser-known places that "
+    "appear in the provided search results. Never invent places or URLs."
+)
+
+HIDDEN_GEMS_AGENT_PROMPT = """
+Select 3 to 5 lesser-known "hidden gem" places suited to the user's budget and trip length.
+Do NOT pick mainstream top tourist attractions, and ONLY use places and URLs present in the search results below.
+
+User Query:
+{user_query}
+
+Search Results:
+{search_results}
+
+For each hidden gem, include:
+- Name (marked as "from search")
+- What makes it special
+- Rough area or locality
+- Best time to visit
+- Source URL (exact URL from the search results)
+"""
 
 
 WEATHER_RESULTS_TEMPLATE = """
