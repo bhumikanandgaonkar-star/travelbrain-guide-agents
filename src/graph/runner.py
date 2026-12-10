@@ -34,6 +34,7 @@ def run_travel_agent(user_input: str, thread_id: str | None = None) -> dict:
         "flight_results": result.get("flight_results", ""),
         "hotel_results": result.get("hotel_results", ""),
         "weather_results": result.get("weather_results", ""),
+        "hidden_gems": result.get("hidden_gems", ""),
         "itinerary": result.get("itinerary", ""),
         "estimated_cost": result.get("estimated_cost", 0.0),
         "budget_limit": result.get("budget_limit"),

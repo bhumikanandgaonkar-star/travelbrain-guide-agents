@@ -50,11 +50,12 @@
      weights are an estimate of how long each stage takes - the label is
      indicative, not a live event feed. */
   var PHASES = [
-    { label: "Fetching flights data",    weight: 0.22 },
-    { label: "Searching hotels",         weight: 0.18 },
-    { label: "Checking the weather",     weight: 0.14 },
-    { label: "Building your itinerary",  weight: 0.23 },
-    { label: "Writing your final plan",  weight: 0.23 }
+    { label: "Fetching flights data",    weight: 0.19 },
+    { label: "Searching hotels",         weight: 0.16 },
+    { label: "Checking the weather",     weight: 0.12 },
+    { label: "Finding hidden gems",      weight: 0.13 },
+    { label: "Building your itinerary",  weight: 0.20 },
+    { label: "Writing your final plan",  weight: 0.20 }
   ];
 
   var ESTIMATED_MS = 55000;
@@ -488,6 +489,12 @@
        feed this answer, they are just not surfaced as separate tabs. */
     var body = el("div", "card-body");
     body.appendChild(mdBlock(result.answer, "The agent returned an empty response."));
+    if (result.hidden_gems) {
+      var gemsSection = el("section", "hidden-gems-section");
+      gemsSection.appendChild(el("h3", null, "Hidden Gems (from search)"));
+      gemsSection.appendChild(mdBlock(result.hidden_gems, ""));
+      body.appendChild(gemsSection);
+    }
     card.appendChild(body);
 
     var wrap = el("div", "msg");
