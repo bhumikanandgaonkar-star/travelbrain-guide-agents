@@ -116,8 +116,9 @@ def test_travel_success_with_mocked_runner(client):
         "flight_results": "BOM -> GOI",
         "hotel_results": "Hotel Taj Goa",
         "weather_results": "30C sunny",
+        "hidden_gems": "Chorao Island (from search)",
         "itinerary": "Day 1: Beach",
-        "llm_calls": 5,
+        "llm_calls": 6,
     }
     with patch("app.run_travel_agent", return_value=fake_result):
         resp = client.post(
@@ -129,7 +130,8 @@ def test_travel_success_with_mocked_runner(client):
     assert data["success"] is True
     assert data["thread_id"] == "user_abc123"
     assert data["answer"] == "Here is your Goa trip plan."
-    assert data["llm_calls"] == 5
+    assert data["hidden_gems"] == "Chorao Island (from search)"
+    assert data["llm_calls"] == 6
 
 
 def test_travel_internal_error_returns_500(client):
